@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Casal Bruna & Renato</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        :root {
+            --navy-blue: #001f3f;
+            --purple: #6a0dad;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-light: #f0f0f0;
+            --text-muted: #aaaaaa;
+            --accent: #7f00ff;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --market-color: #4CAF50;
+            --home-color: #FF9800;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(to bottom, var(--navy-blue), var(--purple));
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            padding: 12px 20px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links li:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 3px solid var(--accent);
+        }
+
+        .nav-links li.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 3px solid var(--accent);
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links i {
+            font-size: 1.2rem;
+        }
+
+        .user-profile {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .user-switch {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .user-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            background-color: var(--card-bg);
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-btn.active {
+            background-color: var(--accent);
+        }
+
+        /* Cards and Sections */
+        .section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background-color: var(--navy-blue);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: #000;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+        }
+
+        .btn-market {
+            background-color: var(--market-color);
+        }
+
+        .btn-home {
+            background-color: var(--home-color);
+        }
+
+        /* Tables and Forms */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: var(--text-light);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Checkboxes and Radios */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+        }
+
+        /* Stats and Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .tab-market.active {
+            border-bottom: 2px solid var(--market-color);
+        }
+
+        .tab-home.active {
+            border-bottom: 2px solid var(--home-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Hidden sections */
+        .section-content {
+            display: none;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Price comparison */
+        .price-comparison {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .price-item {
+            flex: 1;
+            min-width: 150px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .best-price {
+            border: 2px solid var(--success);
+        }
+
+        /* Recommendation */
+        .recommendation {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .recommendation.buy {
+            border-left: 4px solid var(--success);
+        }
+
+        .recommendation.wait {
+            border-left: 4px solid var(--warning);
+        }
+
+        /* List type indicators */
+        .list-type-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-left: 5px;
+        }
+
+        .badge-market {
+            background-color: var(--market-color);
+            color: white;
+        }
+
+        .badge-home {
+            background-color: var(--home-color);
+            color: black;
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .user-switch {
+                align-self: flex-end;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .tabs {
+                overflow-x: auto;
+            }
+            
+            .price-comparison {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="logo">
+                <h1>Casal <span>B&R</span></h1>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard"><a href="#"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                <li data-target="financas"><a href="#"><i class="fas fa-wallet"></i> <span>Finanças</span></a></li>
+                <li data-target="compras"><a href="#"><i class="fas fa-shopping-cart"></i> <span>Lista de Compras</span></a></li>
+                <li data-target="afazeres"><a href="#"><i class="fas fa-tasks"></i> <span>Afazeres</span></a></li>
+                <li data-target="compromissos"><a href="#"><i class="fas fa-calendar-alt"></i> <span>Compromissos</span></a></li>
+                <li data-target="dates"><a href="#"><i class="fas fa-heart"></i> <span>Dates</span></a></li>
+                <li data-target="filmes"><a href="#"><i class="fas fa-film"></i> <span>Filmes & Séries</span></a></li>
+                <li data-target="devocional"><a href="#"><i class="fas fa-pray"></i> <span>Devocional</span></a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="user-avatar" id="current-user-avatar">B</div>
+                <div>
+                    <div id="current-user-name">Bruna</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Perfil Ativo</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="page-title">Dashboard</h1>
+                <div class="user-switch">
+                    <button class="user-btn active" data-user="Bruna">Bruna</button>
+                    <button class="user-btn" data-user="Renato">Renato</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div class="section-content active" id="dashboard">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-label">Saldo Total</div>
+                        <div class="stat-value">R$ 5.250,00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Despesas do Mês</div>
+                        <div class="stat-value">R$ 2.150,00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Próximo Date</div>
+                        <div class="stat-value">Sábado</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Afazeres Pendentes</div>
+                        <div class="stat-value">3</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Visão Geral das Finanças</h2>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Receita Bruna</label>
+                            <input type="text" value="R$ 3.500,00" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Receita Renato</label>
+                            <input type="text" value="R$ 4.200,00" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Despesas Conjuntas</label>
+                            <input type="text" value="R$ 2.150,00" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Próximos Compromissos</h2>
+                        <button class="btn">Ver Todos</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Compromisso</th>
+                                <th>Local</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>15/10</td>
+                                <td>Jantar com amigos</td>
+                                <td>Restaurante Bella Vista</td>
+                            </tr>
+                            <tr>
+                                <td>18/10</td>
+                                <td>Consulta médica</td>
+                                <td>Clínica Saúde</td>
+                            </tr>
+                            <tr>
+                                <td>22/10</td>
+                                <td>Reunião da igreja</td>
+                                <td>Igreja Central</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Finanças Section -->
+            <div class="section-content" id="financas">
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Controle Financeiro</h2>
+                        <div>
+                            <button class="btn" id="add-despesa"><i class="fas fa-plus"></i> Adicionar Despesa</button>
+                            <button class="btn btn-secondary" id="export-financas-pdf"><i class="fas fa-file-pdf"></i> Exportar PDF</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tabs">
+                        <div class="tab active" data-tab="despesas">Despesas</div>
+                        <div class="tab" data-tab="receitas">Receitas</div>
+                        <div class="tab" data-tab="relatorios">Relatórios</div>
+                    </div>
+                    
+                    <div class="tab-content active" id="despesas">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Valor</th>
+                                    <th>Responsável</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="despesas-table-body">
+                                <!-- Despesas serão carregadas aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="tab-content" id="receitas">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Descrição</th>
+                                    <th>Valor</th>
+                                    <th>Responsável</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receitas-table-body">
+                                <!-- Receitas serão carregadas aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="tab-content" id="relatorios">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Período</label>
+                                <select id="periodo-relatorio">
+                                    <option>Outubro 2023</option>
+                                    <option>Setembro 2023</option>
+                                    <option>Agosto 2023</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-container">
+                            <div class="stat-card">
+                                <div class="stat-label">Total Receitas</div>
+                                <div class="stat-value" id="total-receitas">R$ 7.700,00</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Total Despesas</div>
+                                <div class="stat-value" id="total-despesas">R$ 2.150,00</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Saldo</div>
+                                <div class="stat-value" id="saldo-total">R$ 5.550,00</div>
+                            </div>
+                        </div>
+                        
+                        <div class="section">
+                            <div class="section-header">
+                                <h2 class="section-title">Despesas por Categoria</h2>
+                            </div>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Categoria</th>
+                                        <th>Valor</th>
+                                        <th>Percentual</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="categorias-table-body">
+                                    <!-- Categorias serão carregadas aqui -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compras Section -->
+            <div class="section-content" id="compras">
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Lista de Compras</h2>
+                        <div>
+                            <button class="btn btn-market" id="add-item-market"><i class="fas fa-plus"></i> Mercado</button>
+                            <button class="btn btn-home" id="add-item-home"><i class="fas fa-plus"></i> Casa</button>
+                            <button class="btn btn-secondary" id="export-compras-pdf"><i class="fas fa-file-pdf"></i> Exportar PDF</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tabs">
+                        <div class="tab tab-market active" data-tab="lista-mercado">Mercado</div>
+                        <div class="tab tab-home" data-tab="lista-casa">Casa</div>
+                        <div class="tab" data-tab="historico-compras">Histórico</div>
+                        <div class="tab" data-tab="lojas">Lojas</div>
+                        <div class="tab" data-tab="comparacao">Comparação de Preços</div>
+                    </div>
+                    
+                    <!-- Lista de Compras - Mercado -->
+                    <div class="tab-content active" id="lista-mercado">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Quantidade</th>
+                                    <th>Marca</th>
+                                    <th>Valor Estimado</th>
+                                    <th>Loja</th>
+                                    <th>Responsável</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-mercado-table-body">
+                                <!-- Itens da lista de mercado serão carregados aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Lista de Compras - Casa -->
+                    <div class="tab-content" id="lista-casa">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Categoria</th>
+                                    <th>Prioridade</th>
+                                    <th>Valor Estimado</th>
+                                    <th>Loja</th>
+                                    <th>Responsável</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-casa-table-body">
+                                <!-- Itens da lista de casa serão carregados aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="tab-content" id="historico-compras">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Item</th>
+                                    <th>Tipo</th>
+                                    <th>Quantidade</th>
+                                    <th>Valor Pago</th>
+                                    <th>Loja</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historico-compras-table-body">
+                                <!-- Histórico de compras será carregado aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="tab-content" id="lojas">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Loja</th>
+                                    <th>Tipo</th>
+                                    <th>Localização</th>
+                                    <th>Avaliação</th>
+                                    <th>Preço Médio</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lojas-table-body">
+                                <!-- Lojas serão carregadas aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="tab-content" id="comparacao">
+                        <div class="form-group">
+                            <label>Selecione o produto para comparar</label>
+                            <select id="produto-comparacao">
+                                <option value="">Selecione um produto</option>
+                                <!-- Produtos serão carregados aqui -->
+                            </select>
+                        </div>
+                        
+                        <div id="comparacao-resultado">
+                            <!-- Resultado da comparação será exibido aqui -->
+                        </div>
+                        
+                        <div id="recomendacao-compra" class="recommendation">
+                            <!-- Recomendação de compra será exibida aqui -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outras seções (afazeres, compromissos, dates, filmes, devocional) -->
+            <!-- O código para essas seções seria semelhante ao das seções acima -->
+            
+        </div>
+    </div>
+
+    <!-- Modal para adicionar despesa -->
+    <div class="modal" id="modal-despesa">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Adicionar Despesa</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="form-despesa">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="despesa-data">Data</label>
+                        <input type="date" id="despesa-data" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="despesa-valor">Valor</label>
+                        <input type="number" id="despesa-valor" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="despesa-descricao">Descrição</label>
+                    <input type="text" id="despesa-descricao" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="despesa-categoria">Categoria</label>
+                        <select id="despesa-categoria" required>
+                            <option value="">Selecione</option>
+                            <option value="Alimentação">Alimentação</option>
+                            <option value="Casa">Casa</option>
+                            <option value="Transporte">Transporte</option>
+                            <option value="Lazer">Lazer</option>
+                            <option value="Saúde">Saúde</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="despesa-responsavel">Responsável</label>
+                        <select id="despesa-responsavel" required>
+                            <option value="Bruna">Bruna</option>
+                            <option value="Renato">Renato</option>
+                            <option value="Conjunto">Conjunto</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn">Salvar Despesa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para adicionar item à lista de mercado -->
+    <div class="modal" id="modal-item-market">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Adicionar Item à Lista de Mercado</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="form-item-market">
+                <div class="form-group">
+                    <label for="item-market-nome">Nome do Item</label>
+                    <input type="text" id="item-market-nome" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item-market-quantidade">Quantidade</label>
+                        <input type="text" id="item-market-quantidade" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-market-marca">Marca</label>
+                        <input type="text" id="item-market-marca">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item-market-valor-estimado">Valor Estimado</label>
+                        <input type="number" id="item-market-valor-estimado" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="item-market-loja">Loja</label>
+                        <select id="item-market-loja">
+                            <option value="">Selecione</option>
+                            <!-- Lojas serão carregadas aqui -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="item-market-responsavel">Responsável</label>
+                    <select id="item-market-responsavel" required>
+                        <option value="Bruna">Bruna</option>
+                        <option value="Renato">Renato</option>
+                        <option value="Conjunto">Conjunto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-market">Adicionar à Lista</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para adicionar item à lista de casa -->
+    <div class="modal" id="modal-item-home">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Adicionar Item à Lista de Casa</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="form-item-home">
+                <div class="form-group">
+                    <label for="item-home-nome">Nome do Item</label>
+                    <input type="text" id="item-home-nome" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item-home-categoria">Categoria</label>
+                        <select id="item-home-categoria" required>
+                            <option value="">Selecione</option>
+                            <option value="Móveis">Móveis</option>
+                            <option value="Eletrodomésticos">Eletrodomésticos</option>
+                            <option value="Decoração">Decoração</option>
+                            <option value="Utilidades">Utilidades</option>
+                            <option value="Jardim">Jardim</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-home-prioridade">Prioridade</label>
+                        <select id="item-home-prioridade" required>
+                            <option value="Baixa">Baixa</option>
+                            <option value="Média">Média</option>
+                            <option value="Alta">Alta</option>
+                            <option value="Urgente">Urgente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item-home-valor-estimado">Valor Estimado</label>
+                        <input type="number" id="item-home-valor-estimado" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="item-home-loja">Loja</label>
+                        <select id="item-home-loja">
+                            <option value="">Selecione</option>
+                            <!-- Lojas serão carregadas aqui -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="item-home-responsavel">Responsável</label>
+                    <select id="item-home-responsavel" required>
+                        <option value="Bruna">Bruna</option>
+                        <option value="Renato">Renato</option>
+                        <option value="Conjunto">Conjunto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-home">Adicionar à Lista</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Inicialização do sistema
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carregar dados do localStorage
+            carregarDados();
+            
+            // Inicializar navegação
+            inicializarNavegação();
+            
+            // Inicializar funcionalidades de usuário
+            inicializarUsuario();
+            
+            // Inicializar abas
+            inicializarAbas();
+            
+            // Inicializar modais
+            inicializarModais();
+            
+            // Inicializar funcionalidades de exportação
+            inicializarExportacao();
+            
+            // Inicializar comparação de preços
+            inicializarComparacaoPrecos();
+        });
+
+        // Função para carregar dados do localStorage
+        function carregarDados() {
+            // Carregar despesas
+            const despesas = JSON.parse(localStorage.getItem('despesas')) || [];
+            atualizarTabelaDespesas(despesas);
+            
+            // Carregar receitas
+            const receitas = JSON.parse(localStorage.getItem('receitas')) || [];
+            atualizarTabelaReceitas(receitas);
+            
+            // Carregar lista de compras - Mercado
+            const listaMercado = JSON.parse(localStorage.getItem('listaMercado')) || [];
+            atualizarTabelaListaMercado(listaMercado);
+            
+            // Carregar lista de compras - Casa
+            const listaCasa = JSON.parse(localStorage.getItem('listaCasa')) || [];
+            atualizarTabelaListaCasa(listaCasa);
+            
+            // Carregar histórico de compras
+            const historicoCompras = JSON.parse(localStorage.getItem('historicoCompras')) || [];
+            atualizarTabelaHistoricoCompras(historicoCompras);
+            
+            // Carregar lojas
+            const lojas = JSON.parse(localStorage.getItem('lojas')) || [];
+            atualizarTabelaLojas(lojas);
+            
+            // Carregar produtos para comparação
+            const produtosComparacao = JSON.parse(localStorage.getItem('produtosComparacao')) || [];
+            atualizarSelectProdutosComparacao(produtosComparacao);
+        }
+
+        // Função para inicializar navegação
+        function inicializarNavegação() {
+            // Navegação entre seções
+            document.querySelectorAll('.nav-links li').forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all nav items
+                    document.querySelectorAll('.nav-links li').forEach(li => {
+                        li.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    // Hide all sections
+                    document.querySelectorAll('.section-content').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Show selected section
+                    const target = this.getAttribute('data-target');
+                    document.getElementById(target).classList.add('active');
+                    
+                    // Update page title
+                    document.getElementById('page-title').textContent = this.querySelector('span').textContent;
+                    
+                    // Fechar menu mobile se estiver aberto
+                    document.getElementById('sidebar').classList.remove('active');
+                });
+            });
+
+            // Botão de menu mobile
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('active');
+            });
+        }
+
+        // Função para inicializar usuário
+        function inicializarUsuario() {
+            // User switching
+            document.querySelectorAll('.user-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all user buttons
+                    document.querySelectorAll('.user-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update user info
+                    const user = this.getAttribute('data-user');
+                    document.getElementById('current-user-name').textContent = user;
+                    document.getElementById('current-user-avatar').textContent = user.charAt(0);
+                });
+            });
+        }
+
+        // Função para inicializar abas
+        function inicializarAbas() {
+            // Tab switching
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabContainer = this.closest('.tabs');
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs in this container
+                    tabContainer.querySelectorAll('.tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Hide all tab contents in this container
+                    const tabContents = tabContainer.parentElement.querySelectorAll('.tab-content');
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Show selected tab content
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+        }
+
+        // Função para inicializar modais
+        function inicializarModais() {
+            // Modal de despesa
+            document.getElementById('add-despesa').addEventListener('click', function() {
+                document.getElementById('modal-despesa').style.display = 'flex';
+            });
+
+            // Modal de item de mercado
+            document.getElementById('add-item-market').addEventListener('click', function() {
+                document.getElementById('modal-item-market').style.display = 'flex';
+            });
+
+            // Modal de item de casa
+            document.getElementById('add-item-home').addEventListener('click', function() {
+                document.getElementById('modal-item-home').style.display = 'flex';
+            });
+
+            // Fechar modais
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                });
+            });
+
+            // Fechar modal ao clicar fora
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.style.display = 'none';
+                    }
+                });
+            });
+
+            // Formulário de despesa
+            document.getElementById('form-despesa').addEventListener('submit', function(e) {
+                e.preventDefault();
+                adicionarDespesa();
+            });
+
+            // Formulário de item de mercado
+            document.getElementById('form-item-market').addEventListener('submit', function(e) {
+                e.preventDefault();
+                adicionarItemMercado();
+            });
+
+            // Formulário de item de casa
+            document.getElementById('form-item-home').addEventListener('submit', function(e) {
+                e.preventDefault();
+                adicionarItemCasa();
+            });
+        }
+
+        // Função para inicializar exportação
+        function inicializarExportacao() {
+            // Exportar finanças em PDF
+            document.getElementById('export-financas-pdf').addEventListener('click', function() {
+                exportarFinancasPDF();
+            });
+
+            // Exportar lista de compras em PDF
+            document.getElementById('export-compras-pdf').addEventListener('click', function() {
+                exportarComprasPDF();
+            });
+        }
+
+        // Função para inicializar comparação de preços
+        function inicializarComparacaoPrecos() {
+            document.getElementById('produto-comparacao').addEventListener('change', function() {
+                const produtoId = this.value;
+                if (produtoId) {
+                    compararPrecosProduto(produtoId);
+                }
+            });
+        }
+
+        // Função para adicionar despesa
+        function adicionarDespesa() {
+            const data = document.getElementById('despesa-data').value;
+            const valor = parseFloat(document.getElementById('despesa-valor').value);
+            const descricao = document.getElementById('despesa-descricao').value;
+            const categoria = document.getElementById('despesa-categoria').value;
+            const responsavel = document.getElementById('despesa-responsavel').value;
+            
+            const despesa = {
+                id: Date.now(),
+                data,
+                valor,
+                descricao,
+                categoria,
+                responsavel
+            };
+            
+            // Carregar despesas existentes
+            const despesas = JSON.parse(localStorage.getItem('despesas')) || [];
+            despesas.push(despesa);
+            
+            // Salvar no localStorage
+            localStorage.setItem('despesas', JSON.stringify(despesas));
+            
+            // Atualizar tabela
+            atualizarTabelaDespesas(despesas);
+            
+            // Fechar modal e resetar formulário
+            document.getElementById('modal-despesa').style.display = 'none';
+            document.getElementById('form-despesa').reset();
+            
+            alert('Despesa adicionada com sucesso!');
+        }
+
+        // Função para adicionar item à lista de mercado
+        function adicionarItemMercado() {
+            const nome = document.getElementById('item-market-nome').value;
+            const quantidade = document.getElementById('item-market-quantidade').value;
+            const marca = document.getElementById('item-market-marca').value;
+            const valorEstimado = parseFloat(document.getElementById('item-market-valor-estimado').value) || 0;
+            const loja = document.getElementById('item-market-loja').value;
+            const responsavel = document.getElementById('item-market-responsavel').value;
+            
+            const item = {
+                id: Date.now(),
+                nome,
+                quantidade,
+                marca,
+                valorEstimado,
+                loja,
+                responsavel,
+                tipo: 'mercado',
+                status: 'Pendente'
+            };
+            
+            // Carregar lista de mercado existente
+            const listaMercado = JSON.parse(localStorage.getItem('listaMercado')) || [];
+            listaMercado.push(item);
+            
+            // Salvar no localStorage
+            localStorage.setItem('listaMercado', JSON.stringify(listaMercado));
+            
+            // Atualizar tabela
+            atualizarTabelaListaMercado(listaMercado);
+            
+            // Fechar modal e resetar formulário
+            document.getElementById('modal-item-market').style.display = 'none';
+            document.getElementById('form-item-market').reset();
+            
+            alert('Item adicionado à lista de mercado!');
+        }
+
+        // Função para adicionar item à lista de casa
+        function adicionarItemCasa() {
+            const nome = document.getElementById('item-home-nome').value;
+            const categoria = document.getElementById('item-home-categoria').value;
+            const prioridade = document.getElementById('item-home-prioridade').value;
+            const valorEstimado = parseFloat(document.getElementById('item-home-valor-estimado').value) || 0;
+            const loja = document.getElementById('item-home-loja').value;
+            const responsavel = document.getElementById('item-home-responsavel').value;
+            
+            const item = {
+                id: Date.now(),
+                nome,
+                categoria,
+                prioridade,
+                valorEstimado,
+                loja,
+                responsavel,
+                tipo: 'casa',
+                status: 'Pendente'
+            };
+            
+            // Carregar lista de casa existente
+            const listaCasa = JSON.parse(localStorage.getItem('listaCasa')) || [];
+            listaCasa.push(item);
+            
+            // Salvar no localStorage
+            localStorage.setItem('listaCasa', JSON.stringify(listaCasa));
+            
+            // Atualizar tabela
+            atualizarTabelaListaCasa(listaCasa);
+            
+            // Fechar modal e resetar formulário
+            document.getElementById('modal-item-home').style.display = 'none';
+            document.getElementById('form-item-home').reset();
+            
+            alert('Item adicionado à lista de casa!');
+        }
+
+        // Função para atualizar tabela de despesas
+        function atualizarTabelaDespesas(despesas) {
+            const tbody = document.getElementById('despesas-table-body');
+            tbody.innerHTML = '';
+            
+            despesas.forEach(despesa => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${formatarData(despesa.data)}</td>
+                    <td>${despesa.descricao}</td>
+                    <td>${despesa.categoria}</td>
+                    <td>R$ ${despesa.valor.toFixed(2)}</td>
+                    <td>${despesa.responsavel}</td>
+                    <td>
+                        <button class="btn btn-secondary" onclick="editarDespesa(${despesa.id})">Editar</button>
+                        <button class="btn btn-danger" onclick="excluirDespesa(${despesa.id})">Excluir</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            // Atualizar relatórios
+            atualizarRelatorios(despesas);
+        }
+
+        // Função para atualizar tabela de receitas
+        function atualizarTabelaReceitas(receitas) {
+            const tbody = document.getElementById('receitas-table-body');
+            tbody.innerHTML = '';
+            
+            receitas.forEach(receita => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${formatarData(receita.data)}</td>
+                    <td>${receita.descricao}</td>
+                    <td>R$ ${receita.valor.toFixed(2)}</td>
+                    <td>${receita.responsavel}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Função para atualizar tabela de lista de mercado
+        function atualizarTabelaListaMercado(listaMercado) {
+            const tbody = document.getElementById('lista-mercado-table-body');
+            tbody.innerHTML = '';
+            
+            listaMercado.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${item.nome}</td>
+                    <td>${item.quantidade}</td>
+                    <td>${item.marca}</td>
+                    <td>R$ ${item.valorEstimado.toFixed(2)}</td>
+                    <td>${item.loja}</td>
+                    <td>${item.responsavel}</td>
+                    <td>
+                        <div class="checkbox-group">
+                            <input type="checkbox" ${item.status === 'Comprado' ? 'checked' : ''} onchange="marcarItemComprado('mercado', ${item.id}, this.checked)">
+                            <label>Comprado</label>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            // Atualizar select de produtos para comparação
+            atualizarSelectProdutosComparacao([...listaMercado, ...JSON.parse(localStorage.getItem('listaCasa') || '[]')]);
+        }
+
+        // Função para atualizar tabela de lista de casa
+        function atualizarTabelaListaCasa(listaCasa) {
+            const tbody = document.getElementById('lista-casa-table-body');
+            tbody.innerHTML = '';
+            
+            listaCasa.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${item.nome}</td>
+                    <td>${item.categoria}</td>
+                    <td>
+                        ${item.prioridade}
+                        ${item.prioridade === 'Urgente' ? '<span class="list-type-badge badge-home">URGENTE</span>' : ''}
+                    </td>
+                    <td>R$ ${item.valorEstimado.toFixed(2)}</td>
+                    <td>${item.loja}</td>
+                    <td>${item.responsavel}</td>
+                    <td>
+                        <div class="checkbox-group">
+                            <input type="checkbox" ${item.status === 'Comprado' ? 'checked' : ''} onchange="marcarItemComprado('casa', ${item.id}, this.checked)">
+                            <label>Comprado</label>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            // Atualizar select de produtos para comparação
+            atualizarSelectProdutosComparacao([...JSON.parse(localStorage.getItem('listaMercado') || '[]'), ...listaCasa]);
+        }
+
+        // Função para atualizar tabela de histórico de compras
+        function atualizarTabelaHistoricoCompras(historicoCompras) {
+            const tbody = document.getElementById('historico-compras-table-body');
+            tbody.innerHTML = '';
+            
+            historicoCompras.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${formatarData(item.data)}</td>
+                    <td>${item.nome}</td>
+                    <td>
+                        ${item.tipo}
+                        <span class="list-type-badge ${item.tipo === 'mercado' ? 'badge-market' : 'badge-home'}">
+                            ${item.tipo === 'mercado' ? 'MERCADO' : 'CASA'}
+                        </span>
+                    </td>
+                    <td>${item.quantidade || '-'}</td>
+                    <td>R$ ${item.valorPago.toFixed(2)}</td>
+                    <td>${item.loja}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Função para atualizar tabela de lojas
+        function atualizarTabelaLojas(lojas) {
+            const tbody = document.getElementById('lojas-table-body');
+            tbody.innerHTML = '';
+            
+            lojas.forEach(loja => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${loja.nome}</td>
+                    <td>${loja.tipo}</td>
+                    <td>${loja.localizacao}</td>
+                    <td>${'★'.repeat(loja.avaliacao)}${'☆'.repeat(5 - loja.avaliacao)}</td>
+                    <td>R$ ${loja.precoMedio.toFixed(2)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Função para atualizar select de produtos para comparação
+        function atualizarSelectProdutosComparacao(produtos) {
+            const select = document.getElementById('produto-comparacao');
+            select.innerHTML = '<option value="">Selecione um produto</option>';
+            
+            produtos.forEach(produto => {
+                const option = document.createElement('option');
+                option.value = produto.id;
+                option.textContent = `${produto.nome} - ${produto.marca || produto.categoria} (${produto.tipo === 'mercado' ? 'Mercado' : 'Casa'})`;
+                select.appendChild(option);
+            });
+        }
+
+        // Função para comparar preços de um produto
+        function compararPrecosProduto(produtoId) {
+            // Em um sistema real, isso viria de uma API ou banco de dados
+            // Aqui vamos simular dados de preços em diferentes lojas
+            
+            // Buscar o produto nas listas
+            const listaMercado = JSON.parse(localStorage.getItem('listaMercado')) || [];
+            const listaCasa = JSON.parse(localStorage.getItem('listaCasa')) || [];
+            const produto = [...listaMercado, ...listaCasa].find(p => p.id == produtoId);
+            
+            if (!produto) return;
+            
+            const precos = [
+                { loja: "Supermercado A", preco: 12.50, distancia: "2 km", promocao: false },
+                { loja: "Supermercado B", preco: 11.90, distancia: "3 km", promocao: true },
+                { loja: "Supermercado C", preco: 13.00, distancia: "1 km", promocao: false },
+                { loja: "Mercado D", preco: 12.00, distancia: "4 km", promocao: false }
+            ];
+            
+            // Ordenar por preço
+            precos.sort((a, b) => a.preco - b.preco);
+            
+            // Exibir comparação
+            const resultado = document.getElementById('comparacao-resultado');
+            resultado.innerHTML = `
+                <h3>Comparação de preços para ${produto.nome} ${produto.marca ? `- ${produto.marca}` : ''}</h3>
+                <div class="price-comparison">
+                    ${precos.map((preco, index) => `
+                        <div class="price-item ${index === 0 ? 'best-price' : ''}">
+                            <h4>${preco.loja}</h4>
+                            <p><strong>R$ ${preco.preco.toFixed(2)}</strong></p>
+                            <p>Distância: ${preco.distancia}</p>
+                            ${preco.promocao ? '<p class="text-success"><i class="fas fa-tag"></i> Em promoção</p>' : ''}
+                            ${index === 0 ? '<p class="text-success"><i class="fas fa-trophy"></i> Melhor preço</p>' : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Gerar recomendação
+            gerarRecomendacaoCompra(precos[0].preco, produto);
+        }
+
+        // Função para gerar recomendação de compra
+        function gerarRecomendacaoCompra(melhorPreco, produto) {
+            const recomendacao = document.getElementById('recomendacao-compra');
+            
+            // Simular análise financeira (em um sistema real, isso seria mais complexo)
+            const saldoDisponivel = 500; // Valor simulado
+            const precoMedio = 12.50; // Preço médio histórico simulado
+            const variacao = ((melhorPreco - precoMedio) / precoMedio) * 100;
+            
+            let textoRecomendacao = '';
+            let classeRecomendacao = '';
+            
+            if (melhorPreco <= precoMedio * 0.9) {
+                // Preço está pelo menos 10% abaixo da média
+                textoRecomendacao = `
+                    <h4><i class="fas fa-check-circle"></i> Recomendação: COMPRAR</h4>
+                    <p>O preço atual está ${Math.abs(variacao).toFixed(1)}% abaixo da média histórica.</p>
+                    <p>É um bom momento para adquirir este produto.</p>
+                `;
+                classeRecomendacao = 'buy';
+            } else if (melhorPreco >= precoMedio * 1.1) {
+                // Preço está pelo menos 10% acima da média
+                textoRecomendacao = `
+                    <h4><i class="fas fa-clock"></i> Recomendação: AGUARDAR</h4>
+                    <p>O preço atual está ${variacao.toFixed(1)}% acima da média histórica.</p>
+                    <p>Recomendamos aguardar por uma promoção.</p>
+                `;
+                classeRecomendacao = 'wait';
+            } else {
+                // Preço dentro da variação normal
+                textoRecomendacao = `
+                    <h4><i class="fas fa-shopping-cart"></i> Recomendação: COMPRAR SE NECESSÁRIO</h4>
+                    <p>O preço atual está dentro da variação normal.</p>
+                    <p>Pode comprar se precisar do produto, mas não há urgência.</p>
+                `;
+                classeRecomendacao = 'buy';
+            }
+            
+            recomendacao.innerHTML = textoRecomendacao;
+            recomendacao.className = `recommendation ${classeRecomendacao}`;
+        }
+
+        // Função para exportar finanças em PDF
+        function exportarFinancasPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Título
+            doc.setFontSize(20);
+            doc.text('Relatório Financeiro - Casal B&R', 20, 20);
+            
+            // Data
+            doc.setFontSize(12);
+            doc.text(`Gerado em: ${new Date().toLocaleDateString()}`, 20, 30);
+            
+            // Resumo
+            doc.setFontSize(16);
+            doc.text('Resumo Financeiro', 20, 50);
+            
+            doc.setFontSize(12);
+            doc.text(`Total de Receitas: R$ ${document.getElementById('total-receitas').textContent}`, 20, 65);
+            doc.text(`Total de Despesas: R$ ${document.getElementById('total-despesas').textContent}`, 20, 75);
+            doc.text(`Saldo: R$ ${document.getElementById('saldo-total').textContent}`, 20, 85);
+            
+            // Despesas por categoria
+            doc.setFontSize(16);
+            doc.text('Despesas por Categoria', 20, 105);
+            
+            let yPos = 120;
+            const categorias = document.querySelectorAll('#categorias-table-body tr');
+            
+            categorias.forEach(categoria => {
+                const cells = categoria.querySelectorAll('td');
+                if (cells.length >= 3) {
+                    doc.text(`${cells[0].textContent}: ${cells[1].textContent} (${cells[2].textContent})`, 20, yPos);
+                    yPos += 10;
+                }
+            });
+            
+            // Salvar o PDF
+            doc.save('relatorio_financeiro.pdf');
+        }
+
+        // Função para exportar lista de compras em PDF
+        function exportarComprasPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Título
+            doc.setFontSize(20);
+            doc.text('Lista de Compras - Casal B&R', 20, 20);
+            
+            // Data
+            doc.setFontSize(12);
+            doc.text(`Gerado em: ${new Date().toLocaleDateString()}`, 20, 30);
+            
+            // Lista de Mercado
+            doc.setFontSize(16);
+            doc.text('Lista de Mercado', 20, 50);
+            
+            let yPos = 65;
+            const itensMercado = document.querySelectorAll('#lista-mercado-table-body tr');
+            
+            itensMercado.forEach(item => {
+                const cells = item.querySelectorAll('td');
+                if (cells.length >= 6) {
+                    const status = cells[6].querySelector('input').checked ? '✓' : '☐';
+                    doc.text(`${status} ${cells[0].textContent} - ${cells[1].textContent} - R$ ${cells[3].textContent}`, 20, yPos);
+                    yPos += 10;
+                    
+                    // Quebra de página se necessário
+                    if (yPos > 270) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                }
+            });
+            
+            // Lista de Casa
+            yPos += 10;
+            doc.setFontSize(16);
+            doc.text('Lista de Casa', 20, yPos);
+            yPos += 15;
+            
+            const itensCasa = document.querySelectorAll('#lista-casa-table-body tr');
+            
+            itensCasa.forEach(item => {
+                const cells = item.querySelectorAll('td');
+                if (cells.length >= 6) {
+                    const status = cells[6].querySelector('input').checked ? '✓' : '☐';
+                    doc.text(`${status} ${cells[0].textContent} - ${cells[1].textContent} - R$ ${cells[3].textContent}`, 20, yPos);
+                    yPos += 10;
+                    
+                    // Quebra de página se necessário
+                    if (yPos > 270) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                }
+            });
+            
+            // Salvar o PDF
+            doc.save('lista_compras.pdf');
+        }
+
+        // Função para atualizar relatórios
+        function atualizarRelatorios(despesas) {
+            // Calcular totais
+            const totalDespesas = despesas.reduce((total, despesa) => total + despesa.valor, 0);
+            const totalReceitas = 7700; // Valor simulado
+            const saldoTotal = totalReceitas - totalDespesas;
+            
+            // Atualizar elementos
+            document.getElementById('total-despesas').textContent = `R$ ${totalDespesas.toFixed(2)}`;
+            document.getElementById('total-receitas').textContent = `R$ ${totalReceitas.toFixed(2)}`;
+            document.getElementById('saldo-total').textContent = `R$ ${saldoTotal.toFixed(2)}`;
+            
+            // Calcular despesas por categoria
+            const categorias = {};
+            despesas.forEach(despesa => {
+                if (!categorias[despesa.categoria]) {
+                    categorias[despesa.categoria] = 0;
+                }
+                categorias[despesa.categoria] += despesa.valor;
+            });
+            
+            // Atualizar tabela de categorias
+            const tbody = document.getElementById('categorias-table-body');
+            tbody.innerHTML = '';
+            
+            Object.keys(categorias).forEach(categoria => {
+                const valor = categorias[categoria];
+                const percentual = ((valor / totalDespesas) * 100).toFixed(1);
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${categoria}</td>
+                    <td>R$ ${valor.toFixed(2)}</td>
+                    <td>${percentual}%</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Funções auxiliares
+        function formatarData(dataString) {
+            const data = new Date(dataString);
+            return data.toLocaleDateString('pt-BR');
+        }
+
+        function marcarItemComprado(tipo, itemId, comprado) {
+            const listaKey = tipo === 'mercado' ? 'listaMercado' : 'listaCasa';
+            const lista = JSON.parse(localStorage.getItem(listaKey)) || [];
+            const item = lista.find(item => item.id === itemId);
+            
+            if (item) {
+                item.status = comprado ? 'Comprado' : 'Pendente';
+                
+                // Se foi marcado como comprado, mover para o histórico
+                if (comprado) {
+                    const historicoCompras = JSON.parse(localStorage.getItem('historicoCompras')) || [];
+                    historicoCompras.push({
+                        ...item,
+                        data: new Date().toISOString().split('T')[0],
+                        valorPago: item.valorEstimado
+                    });
+                    localStorage.setItem('historicoCompras', JSON.stringify(historicoCompras));
+                    
+                    // Remover da lista de compras
+                    const novaLista = lista.filter(item => item.id !== itemId);
+                    localStorage.setItem(listaKey, JSON.stringify(novaLista));
+                    
+                    // Atualizar tabela correspondente
+                    if (tipo === 'mercado') {
+                        atualizarTabelaListaMercado(novaLista);
+                    } else {
+                        atualizarTabelaListaCasa(novaLista);
+                    }
+                } else {
+                    localStorage.setItem(listaKey, JSON.stringify(lista));
+                    
+                    // Atualizar tabela correspondente
+                    if (tipo === 'mercado') {
+                        atualizarTabelaListaMercado(lista);
+                    } else {
+                        atualizarTabelaListaCasa(lista);
+                    }
+                }
+            }
+        }
+
+        function editarDespesa(id) {
+            // Implementar edição de despesa
+            alert(`Editar despesa ${id} - Funcionalidade em desenvolvimento`);
+        }
+
+        function excluirDespesa(id) {
+            if (confirm('Tem certeza que deseja excluir esta despesa?')) {
+                const despesas = JSON.parse(localStorage.getItem('despesas')) || [];
+                const novaLista = despesas.filter(despesa => despesa.id !== id);
+                localStorage.setItem('despesas', JSON.stringify(novaLista));
+                atualizarTabelaDespesas(novaLista);
+            }
+        }
+    </script>
+</body>
+</html>
